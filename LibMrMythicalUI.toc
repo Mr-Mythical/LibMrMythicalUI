@@ -1,4 +1,4 @@
-## Interface: 120100
+## Interface: 120107
 ## Title: Lib: Mr. Mythical UI
 ## Notes: SVG/VectorGraphics UI widgets for Mr. Mythical addons (LibStub LibMrMythicalUI-1.0)
 ## Author: Braunerr
