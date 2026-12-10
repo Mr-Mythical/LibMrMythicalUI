@@ -1,6 +1,6 @@
 # Site links and character keys (`Mythical.lua`)
 
-What every Mr. Mythical addon shares about mrmythical.com. Added in MINOR 11.
+What every Mr. Mythical addon shares about mrmythical.com. Added in MINOR 11; links carry a source tag since MINOR 12.
 
 An addon cannot open a browser or go online, so links are shown in a copy
 dialog, and site data reaches the addons as data files the leaderboard server
@@ -28,12 +28,18 @@ site's English realm names.
 | Call | Gives |
 | --- | --- |
 | `lib.Links.SITE`, `.DISCORD`, `.SUPPORT` | mrmythical.com, the Discord invite, the support page (Patreon) |
-| `lib:CharacterURL(name, realm, region)` | The character's page; nil outside the covered regions |
-| `lib:GradientURL(scores)` | Gradient Grinder with these scores (whole, highest first, at most 30) |
+| `lib:SiteURL(path, source)` | A site address tagged with where it came from: `https://mrmythical.com/support?src=addon` |
+| `lib:CharacterURL(name, realm, region, source)` | The character's page; nil outside the covered regions |
+| `lib:GradientURL(scores, source)` | Gradient Grinder with these scores (whole, highest first, at most 30) |
 | `lib:UrlEncode(text)` | Percent-encoded UTF-8 |
 
 The character link carries the realm key; the site finds the realm and
 redirects to the page's own address.
+
+Every link ends in a source tag, `?src=addon`, so the site can count the
+visits that addon links bring. An addon that wants its own count passes its
+name as `source` (Gradient Grinder passes `"grinder"`); the site counts only
+the sources it knows and takes the tag out of the address bar.
 
 ## UI
 

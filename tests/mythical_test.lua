@@ -73,16 +73,34 @@ eq(lib:CharacterKey("Someone", "Stormrage", nil), "eu:stormrage:someone", "regio
 eq(lib:CharacterKey("", "Stormrage", "us"), nil, "no name")
 
 -- Links
-eq(lib:CharacterURL("Braunerr"), "https://mrmythical.com/character/eu/tarrenmill/braunerr", "own link")
+eq(lib:CharacterURL("Braunerr"), "https://mrmythical.com/character/eu/tarrenmill/braunerr?src=addon", "own link")
 eq(
 	lib:CharacterURL("Ëlf", "AggraPortuguês"),
-	"https://mrmythical.com/character/eu/aggraportugues/%C3%ABlf",
+	"https://mrmythical.com/character/eu/aggraportugues/%C3%ABlf?src=addon",
 	"encoded link"
+)
+eq(
+	lib:CharacterURL("Braunerr", nil, nil, "grinder"),
+	"https://mrmythical.com/character/eu/tarrenmill/braunerr?src=grinder",
+	"link that names its addon"
 )
 region = 5
 eq(lib:CharacterURL("Someone"), nil, "no link outside covered regions")
 region = 3
-eq(lib:GradientURL({ 2900.4, 3250, 0, -5, 1499.6 }), "https://mrmythical.com/gradient?scores=3250,2900,1500", "gradient link")
+eq(
+	lib:GradientURL({ 2900.4, 3250, 0, -5, 1499.6 }),
+	"https://mrmythical.com/gradient?scores=3250,2900,1500&src=addon",
+	"gradient link"
+)
+eq(
+	lib:GradientURL({ 3250 }, "Grinder"),
+	"https://mrmythical.com/gradient?scores=3250&src=grinder",
+	"gradient link that names its addon"
+)
+eq(lib:SiteURL(), "https://mrmythical.com/?src=addon", "front page link")
+eq(lib:SiteURL("/support"), "https://mrmythical.com/support?src=addon", "support link")
+eq(lib:SiteURL("/support", "a b&c=d"), "https://mrmythical.com/support?src=abcd", "source keeps letters, digits and dashes")
+eq(lib:SiteURL("/support", 7), "https://mrmythical.com/support?src=addon", "source that is no text")
 local many = {}
 for i = 1, 40 do
 	many[i] = i * 10
