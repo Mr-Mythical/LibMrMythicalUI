@@ -102,6 +102,7 @@ eq(lib:SiteURL("/addons"), "https://mrmythical.com/addons?src=addon", "page link
 eq(lib:SiteURL("/addons", "a b&c=d"), "https://mrmythical.com/addons?src=abcd", "source keeps letters, digits and dashes")
 eq(lib:SiteURL("/addons", 7), "https://mrmythical.com/addons?src=addon", "source that is no text")
 eq(lib.Links.SUPPORT, nil, "no support link in game")
+eq(lib.SupporterBadgeText, nil, "no supporter badge in game")
 local many = {}
 for i = 1, 40 do
 	many[i] = i * 10

@@ -1,6 +1,6 @@
 # Site links and character keys (`Mythical.lua`)
 
-What every Mr. Mythical addon shares about mrmythical.com. Added in MINOR 11; links carry a source tag since MINOR 12. MINOR 13 takes the support link out of the panel.
+What every Mr. Mythical addon shares about mrmythical.com. Added in MINOR 11; links carry a source tag since MINOR 12. MINOR 13 takes the support link out of the panel and drops the supporter badge.
 
 An addon cannot open a browser or go online, so links are shown in a copy
 dialog, and site data reaches the addons as data files the leaderboard server
@@ -50,7 +50,6 @@ the sources it knows and takes the tag out of the address bar.
   It carries no support or Patreon link, and `intro` must not ask for
   support either: Blizzard's addon policy allows no donation requests or
   advertisements in game.
-- `lib:SupporterBadgeText()`: `|T…|t Mr. Mythical supporter` for a tooltip line.
 
 ## Tests
 
