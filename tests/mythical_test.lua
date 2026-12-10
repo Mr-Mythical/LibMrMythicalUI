@@ -98,9 +98,10 @@ eq(
 	"gradient link that names its addon"
 )
 eq(lib:SiteURL(), "https://mrmythical.com/?src=addon", "front page link")
-eq(lib:SiteURL("/support"), "https://mrmythical.com/support?src=addon", "support link")
-eq(lib:SiteURL("/support", "a b&c=d"), "https://mrmythical.com/support?src=abcd", "source keeps letters, digits and dashes")
-eq(lib:SiteURL("/support", 7), "https://mrmythical.com/support?src=addon", "source that is no text")
+eq(lib:SiteURL("/addons"), "https://mrmythical.com/addons?src=addon", "page link")
+eq(lib:SiteURL("/addons", "a b&c=d"), "https://mrmythical.com/addons?src=abcd", "source keeps letters, digits and dashes")
+eq(lib:SiteURL("/addons", 7), "https://mrmythical.com/addons?src=addon", "source that is no text")
+eq(lib.Links.SUPPORT, nil, "no support link in game")
 local many = {}
 for i = 1, 40 do
 	many[i] = i * 10

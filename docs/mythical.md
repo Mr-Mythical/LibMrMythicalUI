@@ -1,6 +1,6 @@
 # Site links and character keys (`Mythical.lua`)
 
-What every Mr. Mythical addon shares about mrmythical.com. Added in MINOR 11; links carry a source tag since MINOR 12.
+What every Mr. Mythical addon shares about mrmythical.com. Added in MINOR 11; links carry a source tag since MINOR 12. MINOR 13 takes the support link out of the panel.
 
 An addon cannot open a browser or go online, so links are shown in a copy
 dialog, and site data reaches the addons as data files the leaderboard server
@@ -27,8 +27,8 @@ site's English realm names.
 
 | Call | Gives |
 | --- | --- |
-| `lib.Links.SITE`, `.DISCORD`, `.SUPPORT` | mrmythical.com, the Discord invite, the support page (Patreon) |
-| `lib:SiteURL(path, source)` | A site address tagged with where it came from: `https://mrmythical.com/support?src=addon` |
+| `lib.Links.SITE`, `.DISCORD` | mrmythical.com, the Discord invite |
+| `lib:SiteURL(path, source)` | A site address tagged with where it came from: `https://mrmythical.com/addons?src=addon` |
 | `lib:CharacterURL(name, realm, region, source)` | The character's page; nil outside the covered regions |
 | `lib:GradientURL(scores, source)` | Gradient Grinder with these scores (whole, highest first, at most 30) |
 | `lib:UrlEncode(text)` | Percent-encoded UTF-8 |
@@ -45,8 +45,11 @@ the sources it knows and takes the tag out of the address bar.
 
 - `lib:ShowCopyDialog(title, text, hint)`: one dialog for all addons, text
   selected for Ctrl+C. It closes on Escape, Enter, Done, or a moment after Ctrl+C.
-- `lib:CreateLinksPanel(parent, { width, intro })`: the site, Discord and
-  Patreon with a Copy link button each. Place it with `SetPoint`; it sizes itself.
+- `lib:CreateLinksPanel(parent, { width, intro })`: the site and Discord
+  with a Copy link button each. Place it with `SetPoint`; it sizes itself.
+  It carries no support or Patreon link, and `intro` must not ask for
+  support either: Blizzard's addon policy allows no donation requests or
+  advertisements in game.
 - `lib:SupporterBadgeText()`: `|T…|t Mr. Mythical supporter` for a tooltip line.
 
 ## Tests
