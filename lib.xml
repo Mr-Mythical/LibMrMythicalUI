@@ -31,4 +31,5 @@
 	<Script file="Widgets\MultiLineEditBox.lua"/>
 	<Script file="Widgets\Section.lua"/>
 	<Script file="Widgets\Tooltip.lua"/>
+	<Script file="Mythical.lua"/>
 </Ui>
